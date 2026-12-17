@@ -153,10 +153,8 @@ kbd { font: inherit; }
 .topbar {
   position: relative;
   z-index: 3;
-  display: grid;
-  grid-template-columns: auto 1fr auto;
+  display: flex;
   align-items: center;
-  column-gap: 24px;
   width: min(100% - (var(--pad-x) * 2), 1480px);
   margin: 0 auto;
   padding: 26px 0 18px;
@@ -165,32 +163,6 @@ kbd { font: inherit; }
 .topbar__brand { display: block; line-height: 0; }
 .topbar__brand img { width: 154px; height: auto; }
 
-.topbar__caption {
-  justify-self: center;
-  margin: 0;
-  color: var(--faint);
-  font-family: var(--font-pixel);
-  font-size: 19px;
-  font-weight: 400;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
-.topbar__nav { display: flex; align-items: center; gap: 26px; }
-.topbar__nav a {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 500;
-  text-decoration: none;
-  text-underline-offset: 4px;
-  transition: color .16s ease;
-}
-.topbar__nav a:hover { color: var(--orange-soft); text-decoration: underline; }
-.topbar__nav svg { width: 13px; height: 13px; margin-top: -1px; }
-
 /* ───────── Hero ───────── */
 
 .hero {
@@ -198,7 +170,7 @@ kbd { font: inherit; }
   z-index: 2;
   width: min(100% - (var(--pad-x) * 2), 1480px);
   margin: 0 auto;
-  padding: 10px 0 108px;
+  padding: 24px 0 108px;
 }
 
 .hero__head {
@@ -263,7 +235,6 @@ kbd { font: inherit; }
   flex-wrap: wrap;
   align-items: center;
   gap: 22px;
-  margin-bottom: 25px;
 }
 
 .btn {
@@ -274,7 +245,7 @@ kbd { font: inherit; }
   min-height: 50px;
   padding: 11px 20px 11px 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 8px;
   font-family: var(--font-body);
   font-size: 15px;
   font-weight: 600;
@@ -311,14 +282,6 @@ kbd { font: inherit; }
 }
 .text-link:hover { color: var(--orange-soft); text-decoration-color: currentColor; }
 
-.hero__note {
-  margin: 0;
-  color: var(--faint);
-  font-family: var(--font-pixel);
-  font-size: 17px;
-  letter-spacing: .055em;
-  text-transform: uppercase;
-}
 
 .hero__machine { width: min(100%, 552px); justify-self: end; }
 
@@ -784,7 +747,7 @@ kbd { font: inherit; }
   font-size: clamp(2.7rem, 6.8vw, 6.9rem);
   font-weight: 800;
   letter-spacing: -.055em;
-  line-height: .86;
+  line-height: 1;
   text-transform: uppercase;
 }
 .outro__text { max-width: 51ch; margin: 0 0 30px; color: #3c2b1e; font-size: clamp(1.05rem, 1.25vw, 1.25rem); line-height: 1.48; }
@@ -849,6 +812,17 @@ kbd { font: inherit; }
   .hero__head { display: block; }
   .hero__title { max-width: none; white-space: nowrap; font-size: clamp(5rem, 7.2vw, 7.3rem); }
   .hero__meta { position: absolute; right: 0; bottom: 20px; }
+
+  .hero__body {
+    grid-template-columns: minmax(220px, 300px) minmax(0, 700px);
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(32px, 4vw, 64px);
+    padding-top: clamp(32px, 3vw, 46px);
+  }
+  .hero__copy { max-width: none; padding-top: 0; }
+  .hero__lead { max-width: 30ch; font-size: clamp(1.1rem, 1.4vw, 1.35rem); }
+  .hero__machine { width: 100%; justify-self: stretch; }
 }
 
 /* ───────── Narrow screens ───────── */
@@ -862,10 +836,6 @@ kbd { font: inherit; }
 }
 
 @media (max-width: 880px) {
-  .topbar__caption { display: none; }
-  .topbar { grid-template-columns: auto 1fr; }
-  .topbar__nav { justify-self: end; gap: 18px; }
-
   .hero__body { grid-template-columns: 1fr; row-gap: 32px; }
   .hero__copy { max-width: 620px; padding-top: 0; }
   .hero__lead { max-width: 46ch; }
@@ -883,11 +853,8 @@ kbd { font: inherit; }
   :root { --pad-x: 18px; }
   body { font-size: 16px; }
 
-  .topbar { padding: 18px 0 13px; column-gap: 14px; }
+  .topbar { padding: 18px 0 13px; }
   .topbar__brand img { width: 128px; }
-  .topbar__nav { gap: 15px; }
-  .topbar__nav a { font-size: 12.5px; }
-  .topbar__nav a:first-child { display: none; }
 
   .hero { padding-bottom: 68px; }
   .hero__head { align-items: flex-start; flex-direction: column; gap: 17px; padding-bottom: 20px; }
@@ -897,8 +864,7 @@ kbd { font: inherit; }
 
   .hero__body { padding-top: 24px; row-gap: 24px; }
   .hero__lead { margin-bottom: 21px; font-size: 16px; line-height: 1.46; }
-  .hero__actions { margin-bottom: 19px; gap: 19px; }
-  .hero__note { font-size: 15px; line-height: 1.35; }
+  .hero__actions { gap: 19px; }
   .hero__machine { width: 100%; }
 
   .machine { padding: 9px; border-radius: 22px; transform: none; }
