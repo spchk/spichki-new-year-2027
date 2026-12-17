@@ -1,0 +1,22 @@
+{
+  "seed": "seed:1e453a74635d8c72",
+  "direction": "Ночной ретро-автомат",
+  "mode": "persuade",
+  "tokens": {
+    "color": {
+      "bg": "#07110e",
+      "text": "#f4edde",
+      "orange": "#ff7a1a",
+      "lcd": "#cdf38a",
+      "screen": "#0d2117",
+      "paper": "#f2e4c9",
+      "paperInk": "#20140d"
+    },
+    "font": {
+      "display": "Unbounded",
+      "body": "Golos Text",
+      "lcd": "Handjet"
+    },
+    "radius": { "machine": "30px", "lcd": "17px", "key": "13px" }
+  }
+}

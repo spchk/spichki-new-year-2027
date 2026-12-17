@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<!-- impeccable-disable nested-cards, repeating-stripes-gradient: корпус автомата, его ЖК-экран и экранные кнопки вложены как физическое устройство, а сканлайны — часть ЖК-экрана. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Поймай бюджет: новогодняя игра «Спичек»</title>
+  <meta name="description" content="Дед Мороз ловит мешки с рекламным бюджетом. Новогодняя аркада агентства «Спички»: одна минута, три промаха, ноль установок.">
+  <meta name="theme-color" content="#07110e">
+  <link rel="canonical" href="https://spchk.github.io/spichki-new-year-2027/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="Спички">
+  <meta property="og:title" content="Поймай бюджет: новогодняя игра «Спичек»">
+  <meta property="og:description" content="Дед Мороз вышел на новогоднюю смену. Помогите ему поймать рекламный бюджет: одна минута, три промаха, ноль скуки.">
+  <meta property="og:url" content="https://spchk.github.io/spichki-new-year-2027/">
+  <meta property="og:image" content="https://spchk.github.io/spichki-new-year-2027/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Поймай бюджет: новогодняя игра агентства «Спички»">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#machine">Перейти к игре</a>
+
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-ded" viewBox="0 0 180 220">
+        <!-- boots -->
+        <path d="M60 183c-9 7-17 14-15 21 3 7 24 9 34 5 4-2 4-8 2-14l-2-13z" fill="currentColor"/>
+        <path d="M120 183c9 7 17 14 15 21-3 7-24 9-34 5-4-2-4-8-2-14l2-13z" fill="currentColor"/>
+        <!-- coat -->
+        <path d="M73 94c-12 14-21 49-30 95 14 12 80 12 94 0-9-46-18-81-30-95-11 12-23 12-34 0z" fill="currentColor" fill-opacity=".24" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M44 186c19 12 73 12 93 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- coat hem / snow trim -->
+        <path d="M47 179c5-8 11-9 15-2 4-8 12-9 16-1 4-8 12-8 16-1 4-7 12-7 16 0 4-7 12-7 16 0" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+        <!-- belt -->
+        <path d="M52 148c22 9 60 9 77 0l2 11c-22 10-60 10-80 1z" fill="var(--screen)" stroke="currentColor" stroke-width="3.5"/>
+        <rect x="83" y="146" width="22" height="21" rx="3" fill="var(--screen)" stroke="currentColor" stroke-width="3.5"/>
+        <path d="M89 152l6 5-6 5m10-11-6 5 6 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- buttons -->
+        <circle cx="90" cy="111" r="4.2" fill="var(--screen)" stroke="currentColor" stroke-width="3"/>
+        <circle cx="90" cy="128" r="4.2" fill="var(--screen)" stroke="currentColor" stroke-width="3"/>
+        <!-- snowflake emblem -->
+        <g transform="translate(91 119)" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none">
+          <path d="M0-9v18M-7.8-4.5l15.6 9M-7.8 4.5l15.6-9"/>
+        </g>
+        <!-- beard -->
+        <path d="M66 70c2 19 10 38 25 57 15-19 23-38 25-57-12 11-38 11-50 0z" fill="currentColor"/>
+        <path d="M78 91c1 10 4 19 9 27m17-27c-1 10-4 19-9 27" fill="none" stroke="var(--screen)" stroke-width="2.4" stroke-linecap="round" opacity=".65"/>
+        <!-- face -->
+        <ellipse cx="91" cy="62" rx="26" ry="21" fill="var(--screen)" stroke="currentColor" stroke-width="4"/>
+        <!-- cheeks/nose -->
+        <circle cx="91" cy="66" r="5.5" fill="currentColor"/>
+        <circle cx="82" cy="57" r="2.6" fill="currentColor"/>
+        <circle cx="100" cy="57" r="2.6" fill="currentColor"/>
+        <path d="M76 51c3-2 7-2 10 0m10 0c3-2 7-2 10 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- moustache -->
+        <path d="M89 68c-6 4-12 4-17 0m19 0c6 4 12 4 17 0" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- hat brim -->
+        <rect x="55" y="33" width="72" height="18" rx="9" fill="var(--screen)" stroke="currentColor" stroke-width="4.5"/>
+        <!-- hat crown -->
+        <path d="M69 39C68 24 78 9 95 7c15 2 26 15 28 31z" fill="currentColor"/>
+        <path d="M100 13c5-1 10 1 14 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M96 20l2.3 6.3L104 29l-5.7 2.5L96 38l-2.3-6.5L88 29l5.7-2.7z" fill="var(--screen)"/>
+        <circle cx="123" cy="17" r="8.5" fill="currentColor"/>
+      </symbol>
+
+      <symbol id="i-bag" viewBox="0 0 100 110">
+        <path d="M25 42C14 54 9 72 16 90c7 17 49 19 66 3 15-14 13-36 2-51z" fill="currentColor" stroke="var(--screen)" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M25 42c8-10 15-14 23-7 5-9 14-12 23-4 7 2 10 7 15 11-19 6-42 6-61 0z" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M25 39c16 7 34 7 50 0l3 10c-18 8-38 8-56 0z" fill="var(--screen)" stroke="currentColor" stroke-width="3.5"/>
+        <text x="50" y="80" text-anchor="middle" font-family="Golos Text, Arial, sans-serif" font-weight="800" font-size="35" fill="var(--screen)">₽</text>
+        <path d="M22 56c4-6 8-9 12-10" fill="none" stroke="var(--screen)" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      </symbol>
+
+      <symbol id="i-flake" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/>
+          <path d="m9 3.6 3 2.8 3-2.8M9 20.4l3-2.8 3 2.8M3.5 10.2l4.1-1.1-1.1-4.1M20.5 13.8l-4.1 1.1 1.1 4.1M20.5 10.2l-4.1-1.1 1.1-4.1M3.5 13.8l4.1 1.1-1.1 4.1"/>
+        </g>
+      </symbol>
+
+      <symbol id="i-arrow-ne" viewBox="0 0 24 24">
+        <path d="M6 18 18 6M9 6h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-arrow-right" viewBox="0 0 24 24">
+        <path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-volume-on" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9zm12 0c1.6 1.8 1.6 4.2 0 6m2.6-8.2c3 3 3 7.4 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-volume-off" viewBox="0 0 24 24">
+        <path d="M4 9v6h4l5 4V5L8 9zm12 1 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+      </symbol>
+
+      <symbol id="i-share" viewBox="0 0 24 24">
+        <path d="M12 15V3m-4 4 4-4 4 4M5 12v7h14v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+
+      <symbol id="i-star4" viewBox="0 0 40 40">
+        <path d="M20 1.5c1.2 11 7 16.8 18 18.5-11 1.7-16.8 7.5-18 18.5C18.8 27.5 13 21.7 2 20 13 18.3 18.8 12.5 20 1.5Z" fill="currentColor"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <a class="topbar__brand" href="https://spchk.ru" target="_blank" rel="noopener" aria-label="Спички, сайт агентства">
+      <img src="assets/spichki-logo.svg" alt="Спички" width="187" height="28">
+    </a>
+    <p class="topbar__caption">Новогодняя игра · 2027</p>
+    <nav class="topbar__nav" aria-label="Основная навигация">
+      <a href="#rules">Правила</a>
+      <a href="https://spchk.ru" target="_blank" rel="noopener">spchk.ru <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="game" aria-labelledby="hero-title">
+      <div class="hero__head">
+        <h1 class="hero__title" id="hero-title">Поймай <span>бюджет</span></h1>
+        <div class="hero__meta">
+          <span class="hero__stamp" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="#i-star4"/></svg></span>
+          <span>2027</span>
+        </div>
+      </div>
+
+      <div class="hero__body">
+        <div class="hero__copy">
+          <p class="hero__lead">Дед Мороз вышел на новогоднюю смену. Мешки с рекламным бюджетом сыплются из звезды. Успейте переставить Деда в нужный сугроб.</p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#machine">Играть <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="text-link" href="#rules">Как играть</a>
+          </div>
+          <p class="hero__note">Одна минута · без регистрации · работает с телефона</p>
+        </div>
+
+        <div class="hero__machine" id="machine">
+          <div class="machine">
+            <div class="machine__top">
+              <span class="machine__name">Новогодний выпуск</span>
+              <span class="machine__serial">НГ-2027 / 01</span>
+              <button class="tool" id="soundToggle" type="button" aria-label="Выключить звук" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-volume-on"/></svg>
+              </button>
+            </div>
+
+            <div class="lcd" id="lcd" data-phase="intro" data-slot="0">
+              <div class="hud">
+                <div class="hud__cell">
+                  <span class="hud__label">Счёт</span>
+                  <output class="hud__number" id="score" aria-label="Счёт">0</output>
+                </div>
+                <div class="hud__cell hud__cell--best">
+                  <span class="hud__label">Рекорд</span>
+                  <span class="hud__number hud__number--small" id="best">0</span>
+                </div>
+                <div class="hud__cell hud__cell--miss">
+                  <span class="hud__label">Промахи</span>
+                  <span class="pips" id="missPips" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><use href="#i-flake"/></svg>
+                    <svg viewBox="0 0 24 24"><use href="#i-flake"/></svg>
+                    <svg viewBox="0 0 24 24"><use href="#i-flake"/></svg>
+                  </span>
+                  <span class="sr-only" id="missesText">0 из 3 промахов</span>
+                </div>
+                <button class="tool hud__pause" id="pauseButton" type="button" aria-label="Поставить игру на паузу" disabled>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg>
+                </button>
+              </div>
+
+              <div class="lcd__stage" id="stage" role="img" tabindex="-1" aria-label="Экран игры: Дед Мороз ловит мешки с рекламным бюджетом">
+                <svg class="scene" viewBox="0 0 800 520" aria-hidden="true">
+                  <g class="drifts">
+                    <ellipse cx="120" cy="251" rx="92" ry="10"/>
+                    <ellipse cx="680" cy="251" rx="92" ry="10"/>
+                    <ellipse cx="120" cy="470" rx="92" ry="10"/>
+                    <ellipse cx="680" cy="470" rx="92" ry="10"/>
+                  </g>
+                  <g class="budget-star">
+                    <circle cx="400" cy="47" r="47" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".2"/>
+                    <path d="M400 4 409 34 439 41 409 50 400 80 391 50 361 41 391 34Z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+                    <circle cx="400" cy="42" r="7" fill="currentColor"/>
+                    <text x="400" y="105" text-anchor="middle">БЮДЖЕТ</text>
+                  </g>
+                  <g class="trails" id="trailGroup"></g>
+                  <g class="spotlights" aria-hidden="true">
+                    <circle cx="120" cy="151" r="4"/><circle cx="680" cy="151" r="4"/>
+                    <circle cx="120" cy="369" r="4"/><circle cx="680" cy="369" r="4"/>
+                  </g>
+                </svg>
+
+                <div class="bag-layer" id="bagLayer" aria-hidden="true"></div>
+                <svg class="ded" id="ded" viewBox="0 0 180 220" aria-hidden="true"><use href="#i-ded"/></svg>
+                <div class="floaters" id="floaters" aria-hidden="true"></div>
+              </div>
+
+              <div class="screen-pane screen-pane--intro" id="screenIntro" data-impeccable-ignore="nested-cards">
+                <h2 class="screen-pane__title">Спаси бюджет</h2>
+                <p class="screen-pane__text">Ловите мешки. Три промаха, и бюджет в сугробе.</p>
+                <div class="mode-grid">
+                  <button class="mode-button" type="button" data-mode="easy">
+                    <span class="mode-button__name">Декабрь</span>
+                    <span class="mode-button__desc">спокойный темп</span>
+                    <span class="mode-button__best">рекорд <b data-best="easy">0</b></span>
+                  </button>
+                  <button class="mode-button mode-button--hard" type="button" data-mode="hard">
+                    <span class="mode-button__name">31 декабря</span>
+                    <span class="mode-button__desc">аврал</span>
+                    <span class="mode-button__best">рекорд <b data-best="hard">0</b></span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="screen-pane screen-pane--pause" id="screenPause" hidden>
+                <h2 class="screen-pane__title">Пауза</h2>
+                <p class="screen-pane__text">Дед Мороз присел на минуту.</p>
+                <div class="screen-actions">
+                  <button class="screen-button screen-button--primary" id="resumeButton" type="button">Продолжить</button>
+                  <button class="screen-button" id="restartButton" type="button">Начать заново</button>
+                </div>
+              </div>
+
+              <div class="screen-pane screen-pane--over" id="screenOver" hidden>
+                <h2 class="screen-pane__title" id="overTitle">Бюджет в сугробе</h2>
+                <p class="screen-pane__text" id="overText">Поймано мешков: <strong id="finalScore">0</strong></p>
+                <p class="screen-pane__reward" id="finalReward"></p>
+                <div class="screen-actions">
+                  <button class="screen-button screen-button--primary" id="againButton" type="button">Ещё раз</button>
+                  <button class="screen-button" id="shareButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg> Поделиться</button>
+                </div>
+                <button class="screen-link" id="changeModeButton" type="button">Выбрать другой темп</button>
+              </div>
+            </div>
+
+            <div class="controls">
+              <div class="keypad" role="group" aria-label="Позиции Деда Мороза" data-impeccable-ignore="hard-offset-shadow">
+                <button class="key" type="button" data-slot="0" aria-label="Лево-верх, клавиша Q" disabled>
+                  <kbd>Q</kbd><span class="key__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow-ne"/></svg></span>
+                </button>
+                <button class="key" type="button" data-slot="1" aria-label="Право-верх, клавиша P" disabled>
+                  <kbd>P</kbd><span class="key__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow-ne"/></svg></span>
+                </button>
+                <button class="key" type="button" data-slot="2" aria-label="Лево-низ, клавиша A" disabled>
+                  <kbd>A</kbd><span class="key__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow-ne"/></svg></span>
+                </button>
+                <button class="key" type="button" data-slot="3" aria-label="Право-низ, клавиша L" disabled>
+                  <kbd>L</kbd><span class="key__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow-ne"/></svg></span>
+                </button>
+              </div>
+              <p class="controls__hint">Q A P L, стрелки или тап по кнопкам. Пауза: пробел.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rules" id="rules" aria-labelledby="rules-title">
+      <div class="rules__intro">
+        <h2 id="rules-title">Знакомая механика,<br>только мешки теперь с бюджетом</h2>
+        <p>В основе советская «Электроника ИМ-02»: четыре положения, три ошибки и постепенное ускорение. Здесь вместо волка Дед Мороз, а вместо яиц мешки с рекламным бюджетом.</p>
+      </div>
+
+      <ol class="rules__steps">
+        <li>
+          <span class="rules__step" aria-hidden="true">01</span>
+          <div>
+            <h3>Смотрите на траекторию</h3>
+            <p>Мешок вылетает из звезды и летит по дуге в один из четырёх сугробов.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rules__step" aria-hidden="true">02</span>
+          <div>
+            <h3>Переставляйте Деда</h3>
+            <p>Q: лево-верх, A: лево-низ, P: право-верх, L: право-низ. Подойдут и стрелки, и тап по кнопкам.</p>
+          </div>
+        </li>
+        <li>
+          <span class="rules__step" aria-hidden="true">03</span>
+          <div>
+            <h3>Не роняйте бюджет</h3>
+            <p>Три промаха, и мешок в сугробе. Чем больше ловим, тем быстрее следующий.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="rules__keys" aria-label="Раскладка кнопок">
+        <div class="key-map" aria-hidden="true">
+          <span><kbd>Q</kbd> лево-верх</span>
+          <span><kbd>P</kbd> право-верх</span>
+          <span><kbd>A</kbd> лево-низ</span>
+          <span><kbd>L</kbd> право-низ</span>
+        </div>
+        <p>«Декабрь»: спокойный темп. «31 декабря»: аврал. Рекорд хранится в вашем браузере.</p>
+      </div>
+    </section>
+
+    <section class="outro" aria-labelledby="outro-title">
+      <span class="outro__year" aria-hidden="true" data-impeccable-ignore="low-contrast">2027</span>
+      <div class="outro__content">
+        <h2 id="outro-title">Пусть в новом году<br>всё ловится.</h2>
+        <p class="outro__text">Спасибо, что были с нами в 2026-м. Пусть 2027-й принесёт клиентов, планы и хорошие поводы. А бюджеты остаются с нами.</p>
+        <p class="outro__sign">С Новым годом!<br><span>ваши «Спички»</span></p>
+        <a class="btn btn--dark" href="https://spchk.ru" target="_blank" rel="noopener">Заглянуть в «Спички» <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__brand">
+      <img src="assets/spichki-logo.svg" alt="Спички" width="134" height="20">
+      <span>Маркетинг для отелей, баз отдыха и ресторанов</span>
+    </div>
+    <p>© 2026 Спички · <a href="https://spchk.ru" target="_blank" rel="noopener">spchk.ru</a></p>
+    <p class="footer__credit">Механика вдохновлена «Электроникой ИМ-02». Иллюстрации и персонажи наши. <a href="https://github.com/spchk/spichki-new-year-2027" target="_blank" rel="noopener">Исходный код</a>.</p>
+  </footer>
+
+  <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
+  <noscript>
+    <p class="noscript">Для игры нужен JavaScript. Но поздравление уже здесь: с Новым 2027 годом!</p>
+  </noscript>
+</body>
+</html>
