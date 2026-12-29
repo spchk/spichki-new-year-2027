@@ -971,7 +971,7 @@ kbd { font: inherit; }
   .screen-pane--over .screen-pane__reward { margin-bottom: 5px; font-size: 16px; line-height: 1.2; }
   .screen-pane--over .screen-pane__wish { margin-bottom: 5px; font-size: 13.5px; line-height: 1.2; }
   .screen-pane--over .screen-button { min-height: 36px; padding: 5px 12px; font-size: 12.5px; }
-  .screen-pane--over .screen-link { margin-top: 3px; font-size: 10.5px; }
+  .screen-pane--over .screen-link { margin-top: 3px; font-size: 11px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
