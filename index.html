@@ -4,21 +4,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Поймай бюджет: новогодняя игра «Спичек»</title>
-  <meta name="description" content="Дед Мороз ловит мешки с рекламным бюджетом. Новогодняя аркада агентства «Спички»: одна минута, три промаха, ноль установок.">
+  <title>Поймай бюджет. Новогодняя игра от агентства «Спички»</title>
+  <meta name="description" content="Новогодняя мини-игра от агентства «Спички»: помогите Деду Морозу поймать мешки с рекламным бюджетом. Минута азарта и немного праздника.">
   <meta name="theme-color" content="#07110e">
   <link rel="canonical" href="https://2027.spchk.ru/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Спички">
-  <meta property="og:title" content="Поймай бюджет: новогодняя игра «Спичек»">
-  <meta property="og:description" content="Дед Мороз вышел на новогоднюю смену. Помогите ему поймать рекламный бюджет: одна минута, три промаха, ноль скуки.">
+  <meta property="og:title" content="Поймай бюджет! Игра от «Спичек»">
+  <meta property="og:description" content="Дед Мороз ловит мешки с бюджетом, а вы ему помогаете. Загляните на минутку за новогодним настроением.">
   <meta property="og:url" content="https://2027.spchk.ru/">
   <meta property="og:image" content="https://2027.spchk.ru/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Поймай бюджет: новогодняя игра агентства «Спички»">
+  <meta property="og:image:alt" content="Новогодняя игра «Поймай бюджет» от агентства «Спички»">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://2027.spchk.ru/assets/og.jpg">
   <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -140,9 +140,9 @@
 
       <div class="hero__body">
         <div class="hero__copy">
-          <p class="hero__lead">Дед Мороз вышел на новогоднюю смену. Мешки с рекламным бюджетом сыплются из звезды. Успейте переставить Деда в нужный сугроб.</p>
+          <p class="hero__lead">Дед Мороз вышел на новогоднюю смену. Из звезды летят мешки с рекламным бюджетом: помогите поймать побольше!</p>
           <div class="hero__actions">
-            <a class="btn btn--primary" href="#machine">Играть <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+            <a class="btn btn--primary" href="#machine">Выбрать темп <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
             <a class="text-link" href="#rules">Как играть</a>
           </div>
         </div>
@@ -174,7 +174,7 @@
                     <svg viewBox="0 0 24 24"><use href="#i-flake"/></svg>
                     <svg viewBox="0 0 24 24"><use href="#i-flake"/></svg>
                   </span>
-                  <span class="sr-only" id="missesText">0 из 3 промахов</span>
+                  <span class="sr-only" id="missesText">Промахи: 0 из 3</span>
                 </div>
                 <button class="tool hud__pause" id="pauseButton" type="button" aria-label="Поставить игру на паузу" disabled>
                   <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pause"/></svg>
@@ -208,25 +208,25 @@
               </div>
 
               <div class="screen-pane screen-pane--intro" id="screenIntro" data-impeccable-ignore="nested-cards">
-                <h2 class="screen-pane__title">Спаси бюджет</h2>
-                <p class="screen-pane__text">Ловите мешки. Три промаха, и бюджет в сугробе.</p>
+                <h2 class="screen-pane__title">Выберите темп</h2>
+                <p class="screen-pane__text">Нажмите, и мешки сразу полетят. Третий промах завершает игру.</p>
                 <div class="mode-grid">
                   <button class="mode-button" type="button" data-mode="easy">
                     <span class="mode-button__name">Декабрь</span>
                     <span class="mode-button__desc">спокойный темп</span>
-                    <span class="mode-button__best">рекорд <b data-best="easy">0</b></span>
+                    <span class="mode-button__best">Рекорд <b data-best="easy">0</b></span>
                   </button>
                   <button class="mode-button mode-button--hard" type="button" data-mode="hard">
                     <span class="mode-button__name">31 декабря</span>
-                    <span class="mode-button__desc">аврал</span>
-                    <span class="mode-button__best">рекорд <b data-best="hard">0</b></span>
+                    <span class="mode-button__desc">аврал, всё горит</span>
+                    <span class="mode-button__best">Рекорд <b data-best="hard">0</b></span>
                   </button>
                 </div>
               </div>
 
               <div class="screen-pane screen-pane--pause" id="screenPause" hidden>
                 <h2 class="screen-pane__title">Пауза</h2>
-                <p class="screen-pane__text">Дед Мороз присел на минуту.</p>
+                <p class="screen-pane__text">Мешки подождут. Чай тоже.</p>
                 <div class="screen-actions">
                   <button class="screen-button screen-button--primary" id="resumeButton" type="button">Продолжить</button>
                   <button class="screen-button" id="restartButton" type="button">Начать заново</button>
@@ -235,13 +235,14 @@
 
               <div class="screen-pane screen-pane--over" id="screenOver" hidden>
                 <h2 class="screen-pane__title" id="overTitle">Бюджет в сугробе</h2>
-                <p class="screen-pane__text" id="overText">Поймано мешков: <strong id="finalScore">0</strong></p>
+                <p class="screen-pane__text" id="overText">Ваш улов: <strong id="finalScore">0</strong></p>
                 <p class="screen-pane__reward" id="finalReward"></p>
+                <p class="screen-pane__wish" id="postRoundWish">Пусть в новом году всё важное идёт прямо в руки</p>
                 <div class="screen-actions">
                   <button class="screen-button screen-button--primary" id="againButton" type="button">Ещё раз</button>
                   <button class="screen-button" id="shareButton" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"/></svg> Поделиться</button>
                 </div>
-                <button class="screen-link" id="changeModeButton" type="button">Выбрать другой темп</button>
+                <button class="screen-link" id="changeModeButton" type="button">Сменить темп</button>
               </div>
             </div>
 
@@ -260,7 +261,7 @@
                   <kbd>L</kbd><span class="key__arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-arrow-ne"/></svg></span>
                 </button>
               </div>
-              <p class="controls__hint">Q A P L, стрелки или тап по кнопкам. Пауза: пробел.</p>
+              <p class="controls__hint"><span class="hint hint--desktop">Клавиши Q, A, P, L, стрелки или мышь. Пауза: пробел.</span><span class="hint hint--touch">Жмите кнопку того угла, куда летит мешок.</span></p>
             </div>
           </div>
         </div>
@@ -269,30 +270,30 @@
 
     <section class="rules" id="rules" aria-labelledby="rules-title">
       <div class="rules__intro">
-        <h2 id="rules-title">Знакомая механика,<br>только мешки теперь с бюджетом</h2>
-        <p>В основе советская «Электроника ИМ-02»: четыре положения, три ошибки и постепенное ускорение. Здесь вместо волка Дед Мороз, а вместо яиц мешки с рекламным бюджетом.</p>
+        <h2 id="rules-title">Помните волка и яйца?</h2>
+        <p>Теперь на посту Дед Мороз, а вместо яиц летят мешки с бюджетом.</p>
       </div>
 
       <ol class="rules__steps">
         <li>
           <span class="rules__step" aria-hidden="true">01</span>
           <div>
-            <h3>Смотрите на траекторию</h3>
-            <p>Мешок вылетает из звезды и летит по дуге в один из четырёх сугробов.</p>
+            <h3>Следите за мешком</h3>
+            <p>Он вылетает из звезды и по дуге летит в один из четырёх сугробов.</p>
           </div>
         </li>
         <li>
           <span class="rules__step" aria-hidden="true">02</span>
           <div>
             <h3>Переставляйте Деда</h3>
-            <p>Q: лево-верх, A: лево-низ, P: право-верх, L: право-низ. Подойдут и стрелки, и тап по кнопкам.</p>
+            <p>Выберите нужный угол, и Дед Мороз окажется там.</p>
           </div>
         </li>
         <li>
           <span class="rules__step" aria-hidden="true">03</span>
           <div>
-            <h3>Не роняйте бюджет</h3>
-            <p>Три промаха, и мешок в сугробе. Чем больше ловим, тем быстрее следующий.</p>
+            <h3>Берегите бюджет</h3>
+            <p>Чем больше улов, тем быстрее летят мешки. Третий промах завершает игру.</p>
           </div>
         </li>
       </ol>
@@ -304,7 +305,8 @@
           <span><kbd>A</kbd> лево-низ</span>
           <span><kbd>L</kbd> право-низ</span>
         </div>
-        <p>«Декабрь»: спокойный темп. «31 декабря»: аврал. Рекорд хранится в вашем браузере.</p>
+        <p>Рекорд сохраняется в вашем браузере.</p>
+        <a class="rules__back" href="#machine">Вернуться к игре</a>
       </div>
     </section>
 
@@ -312,8 +314,8 @@
       <span class="outro__year" aria-hidden="true" data-impeccable-ignore="low-contrast">2027</span>
       <div class="outro__content">
         <h2 id="outro-title">Пусть в новом году<br>всё ловится.</h2>
-        <p class="outro__text">Спасибо, что были с нами в 2026-м. Пусть 2027-й принесёт клиентов, планы и хорошие поводы. А бюджеты остаются с нами.</p>
-        <p class="outro__sign">С Новым годом!<br><span>ваши «Спички»</span></p>
+        <p class="outro__text">Спасибо, что в 2026-м были рядом. Пусть в 2027-м хорошие новости летят прямо в руки, на задуманное хватает и сил, и бюджета, а промахи прощаются легко.</p>
+        <p class="outro__sign">С Новым годом!<br><span>Ваши «Спички»</span></p>
         <a class="btn btn--dark" href="https://spchk.ru" target="_blank" rel="noopener">Заглянуть в «Спички» <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
       </div>
     </section>
@@ -330,7 +332,7 @@
 
   <div class="sr-only" id="live" aria-live="polite" aria-atomic="true"></div>
   <noscript>
-    <p class="noscript">Для игры нужен JavaScript. Но поздравление уже здесь: с Новым 2027 годом!</p>
+    <p class="noscript">Игре нужен JavaScript. Включите его и обновите страницу. А мы уже сейчас поздравляем вас с Новым годом!</p>
   </noscript>
 </body>
 </html>

@@ -49,13 +49,23 @@
   ];
 
   const REWARDS = [
-    [0, 'В следующий раз получится.'],
-    [1, 'Начало положено.'],
-    [6, 'Разминка. Кампания только начинается.'],
-    [14, 'Бюджет под присмотром.'],
-    [26, 'Отличный улов. Медиаплан держится.'],
-    [42, 'Легенда. Такой бюджет переживёт любой квартал.'],
+    [0, 'Мешки пролетели мимо. Дед Мороз делает вид, что так и задумано.'],
+    [1, 'Начало положено! Дед Мороз пока разминается.'],
+    [6, 'Неплохой улов. На мандарины точно хватит.'],
+    [14, 'Ловко! Дед Мороз одобрительно кивает в бороду.'],
+    [26, 'Вот это реакция! Снегурочка аплодирует.'],
+    [42, 'Легенда! Дед Мороз просится к вам в ученики.'],
   ];
+
+  const MISSES_TEMPLATE = 'Промахи: {n} из 3';
+  const SHARE_TEXT = 'Мой улов в игре «Поймай бюджет»: {score}, темп «{mode}». Сможете больше?';
+  const SHARE_TITLE = 'Поймай бюджет: новогодняя игра';
+  const SHARE_COPIED = 'Скопировано. Отправляйте!';
+  const SHARE_PROMPT = 'Скопируйте и отправьте:';
+  const SHARE_LABEL = 'Поделиться';
+  const OVER_TITLE_RECORD = 'Новый рекорд!';
+  const OVER_TITLE_GENERIC = 'Бюджет в сугробе';
+  const OVER_SCORE_LABEL = 'Ваш улов';
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -94,6 +104,7 @@
     lastLandingAt: 0,
     lastSlot: -1,
     deck: [],
+    spawnedBags: 0,
     pausedAt: 0,
     rafId: 0,
     autoSpawn: true,
@@ -164,7 +175,7 @@
     missPips.forEach((pip, index) => {
       pip.classList.toggle('is-lost', index < state.misses);
     });
-    missesText.textContent = `${state.misses} из 3 промахов`;
+    missesText.textContent = MISSES_TEMPLATE.replace('{n}', String(state.misses));
   }
 
   function renderBestLabels() {
@@ -345,8 +356,11 @@
       state.nextSpawnAt = Math.max(now + 30, state.lastLandingAt + cfg.minGap - d.travel);
       return;
     }
-    addBag(nextSlot(), d.travel);
-    state.lastLandingAt = now + d.travel;
+    const firstBagBoost = state.mode === 'easy' && state.spawnedBags === 0 ? 1.25 : 1;
+    const travel = d.travel * firstBagBoost;
+    addBag(nextSlot(), travel);
+    state.spawnedBags += 1;
+    state.lastLandingAt = now + travel;
     state.nextSpawnAt = now + d.gap;
   }
 
@@ -424,6 +438,7 @@
     state.position = 0;
     state.deck = [];
     state.lastSlot = -1;
+    state.spawnedBags = 0;
     state.lastLandingAt = 0;
     state.pausedAt = 0;
     state.recordBefore = state.best[mode] || 0;
@@ -480,7 +495,7 @@
     renderHud();
 
     const isRecord = state.score > state.recordBefore;
-    overTitle.textContent = isRecord ? 'Новый рекорд' : 'Бюджет в сугробе';
+    overTitle.textContent = isRecord ? OVER_TITLE_RECORD : OVER_TITLE_GENERIC;
     finalScoreEl.textContent = String(state.score);
     finalRewardEl.textContent = rewardFor(state.score);
     renderBestLabels();
@@ -488,7 +503,7 @@
     saveSettings();
     updateUiForPhase();
     soundOver();
-    live.textContent = `Игра окончена. Поймано мешков: ${state.score}.`;
+    live.textContent = `Игра окончена. ${OVER_SCORE_LABEL}: ${state.score}.`;
     window.setTimeout(() => {
       if (state.phase === 'over') $('#againButton').focus({ preventScroll: true });
     }, 80);
@@ -550,12 +565,14 @@
 
   async function shareResult() {
     const url = `${location.origin}${location.pathname}`;
-    const text = `Я поймал ${state.score} мешков рекламного бюджета в новогодней игре «Спичек». Попробуй поймать больше!`;
+    const text = SHARE_TEXT
+      .replace('{score}', String(state.score))
+      .replace('{mode}', MODES[state.mode].label);
     const shareButton = $('#shareButton');
 
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Поймай бюджет', text, url });
+        await navigator.share({ title: SHARE_TITLE, text, url });
         return;
       }
     } catch (err) {
@@ -564,13 +581,13 @@
 
     try {
       await navigator.clipboard.writeText(`${text} ${url}`);
-      shareButton.textContent = 'Ссылка скопирована';
+      shareButton.textContent = SHARE_COPIED;
       window.clearTimeout(shareTimer);
       shareTimer = window.setTimeout(() => {
-        shareButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"></use></svg> Поделиться';
+        shareButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-share"></use></svg> ' + SHARE_LABEL;
       }, 2400);
     } catch (err) {
-      window.prompt('Скопируйте ссылку на игру:', url);
+      window.prompt(SHARE_PROMPT, url);
     }
   }
 
